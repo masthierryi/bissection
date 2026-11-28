@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bisection &amp; Bolzano</title>
+    <link rel="stylesheet" href="/StudyConv/shared/sidebar.css">
+    <link rel="stylesheet" href="/StudyConv/shared/tools.css">
+    <script type="module" src="/StudyConv/shared/sidebar.js"></script>
+    <script type="module" src="/StudyConv/shared/themes.js"></script>
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <header class="tool-dock">
+        <strong>Bisection &amp; Bolzano</strong>
+        <button class="palette-toggle" type="button" data-theme-toggle title="Color palette" aria-label="Color palette">🎨</button>
+    </header>
+    <app-sidebar site="bissection"></app-sidebar>
+    <main class="tool-main">
+        <form id="parameters" class="stack">
+            <section class="tool-card stack">
+                <h1>Function and search settings</h1>
+                <label class="field">Function f(x)
+                    <input id="expression" value="cos(x)" required maxlength="500" spellcheck="false" autocomplete="off" aria-describedby="syntax">
+                </label>
+                <p id="syntax" class="muted">Use x, pi, e, radians, ^ for powers and * for multiplication. Example: sin(x) - x/2.</p>
+                <div class="fields">
+                    <label>Root tolerance <input id="tolerance" type="number" step="any" value="0.000001" required></label>
+                    <label>Roots to find <input id="limit" type="number" min="1" max="100" value="10" required></label>
+                    <label>Example
+                        <select id="example">
+                            <option value="" selected disabled>Select an example</option>
+                            <option value="cos">Cosine</option><option value="sin">Sine</option>
+                            <option value="poly">Polynomial</option><option value="beam">Transcendental equation</option>
+                        </select>
+                    </label>
+                </div>
+                <p>Roots found <strong><output id="root-count">—</output></strong></p>
+            </section>
+            <section class="tool-card stack">
+                <h2>Bolzano bracket search</h2>
+                <label class="row"><input id="use-bolzano" type="checkbox" checked> Find brackets before bisection</label>
+                <div class="fields">
+                    <label>Search start <input id="search-a" type="number" step="any" value="0" required></label>
+                    <label>Search end <input id="search-b" type="number" step="any" value="40" required></label>
+                    <label>Scan step <input id="step" type="number" step="any" value="0.0005" required></label>
+                </div>
+                <p class="muted">For a continuous function, opposite signs at a bracket’s endpoints guarantee at least one root. The scan also detects zeros at sampled points.</p>
+                <p id="bolzano-status" class="status" role="status"></p>
+            </section>
+            <section class="tool-card stack">
+                <h2>Bisection</h2>
+                <div class="fields">
+                    <label>Manual bracket start <input id="a" type="number" step="any" value="0" required disabled></label>
+                    <label>Manual bracket end <input id="b" type="number" step="any" value="3" required disabled></label>
+                    <label>Max. iterations per bracket <input id="iterations" type="number" min="1" max="10000" value="100" required></label>
+                </div>
+                <p id="mode-description" class="muted"></p>
+                <div class="row"><button class="button primary" type="submit">Calculate roots</button></div>
+                <p id="status" class="status" role="status"></p>
+            </section>
+        </form>
+        <section class="tool-card stack">
+            <h2>Function and roots</h2>
+            <canvas id="graph" class="graph" role="img" aria-label="Function, search interval and all roots found"></canvas>
+            <output id="cursor" class="muted">Hover over the plot to inspect f(x).</output>
+        </section>
+        <section class="tool-card stack">
+            <h2>Roots found</h2>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Table of roots">
+                <table>
+                    <thead><tr><th>Root</th><th>x</th><th>Bracket start</th><th>Bracket end</th><th>Error bound</th><th>Iterations</th></tr></thead>
+                    <tbody id="roots"></tbody>
+                </table>
+            </div>
+        </section>
+        <section class="tool-card stack">
+            <h2>Bisection iterations</h2>
+            <label id="root-picker" class="row">Root <select id="root-select" style="width:auto"></select></label>
+            <p id="iteration-status" class="muted"></p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Bisection iteration table">
+                <table><thead><tr><th>n</th><th>a</th><th>b</th><th>Midpoint</th><th>f(midpoint)</th><th>Half-width</th></tr></thead>
+                    <tbody id="steps"></tbody></table>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">masthierryi + AI (2023)</footer>
+</body>
+</html>
